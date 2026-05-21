@@ -8,12 +8,17 @@
     "build": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:migrate": "drizzle-kit migrate"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^25.9.1",
+    "@types/pg": "^8.20.0",
+    "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.1",
     "tsx": "^4.22.3",
     "typescript": "^6.0.3",
@@ -21,6 +26,9 @@
   },
   "dependencies": {
     "dotenv": "^17.4.2",
-    "fastify": "^5.8.5"
+    "drizzle-orm": "^0.45.2",
+    "fastify": "^5.8.5",
+    "fastify-plugin": "^5.1.0",
+    "pg": "^8.21.0"
   }
 }
