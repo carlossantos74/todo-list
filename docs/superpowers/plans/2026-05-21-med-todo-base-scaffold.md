@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Update (2026-05-21):** Serverless/AWS Lambda was **dropped** during implementation per a project decision. The API runs as a **Fastify Node server** (`tsx` / `src/server.ts`, `pnpm dev`). **Task 7 below (Serverless) is superseded** — `serverless.yml`, `src/lambda.ts`, `@fastify/aws-lambda`, `serverless` / `serverless-offline` / `serverless-esbuild` were not kept. References to Serverless elsewhere in this plan (Architecture, Tech Stack, Task 9 README) reflect the original plan and no longer apply.
+
 **Goal:** Build the foundation of the `med-todo` monorepo — a Vite+Shadcn web app, a Fastify+Serverless API (layer-first MVC) backed by Drizzle/Postgres, and a separate `@repo/e2e` Playwright package — with everything installing, type-checking, linting, and running locally. No product features.
 
 **Architecture:** Turborepo + pnpm workspaces. `apps/web` is a Vite SPA (React + Tailwind v4 + Shadcn + React Router + TanStack Query). `apps/api` is a Fastify app organized strictly by layer (`routes → controllers → services → repositories → db`), runnable as a local Node server (tsx) and as an AWS Lambda via Serverless Framework + `serverless-offline`. Postgres runs in Docker; Drizzle owns schema/migrations. A `health` module proves the full MVC chain end-to-end without modeling any feature.

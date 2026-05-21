@@ -3,8 +3,13 @@
 **Data:** 2026-05-21
 **Status:** Aprovado (design) — pronto para plano de implementação
 **Escopo deste spec:** Fundação do monorepo. **Sem features.** Reescrever `apps/web` para
-Vite+Shadcn, criar `apps/api` com Fastify+Serverless, adicionar E2E com Playwright em pacote
+Vite+Shadcn, criar `apps/api` com Fastify, adicionar E2E com Playwright em pacote
 próprio, instalar as libs base e deixar tudo rodando localmente.
+
+> **Atualização (2026-05-21):** O Serverless/AWS Lambda foi **removido** durante a
+> implementação, por decisão de projeto. A API roda como **servidor Fastify Node**
+> (`tsx` / `src/server.ts`, `pnpm dev`). As menções a "Serverless" / `@fastify/aws-lambda` /
+> `serverless-offline` neste documento referem-se ao plano original e ficam **superadas**.
 
 ---
 
