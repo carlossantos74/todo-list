@@ -2,5 +2,5 @@ import { expect, test } from "@playwright/test";
 
 test("home page loads", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Med Todo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "My Todo List" })).toBeVisible();
 });

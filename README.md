@@ -1,4 +1,4 @@
-# Med Todo
+# My Todo List
 
 Turborepo monorepo for a todo app.
 
