@@ -1,6 +1,4 @@
 node_modules
 dist
-.serverless
 .turbo
 .env
-.esbuild
